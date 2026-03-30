@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfekt-Übung</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .intro {
+      background: #eef4ff;
+      border-left: 5px solid #4f46e5;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .exercise {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 260px;
+    }
+
+    .label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .verb {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 24px;
+    }
+
+    .helper {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: #4b5563;
+      font-size: 0.98rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .solution {
+      margin-top: 22px;
+      padding: 14px 16px;
+      background: #f9fafb;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      color: #374151;
+    }
+
+    @media (max-width: 760px) {
+      .exercise {
+        grid-template-columns: 1fr;
+      }
+
+      .verb {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Perfekt-Übung: Verb und passende Objekte</h1>
+
+    <div class="intro">
+      Schreibe mit dem Verb einen Satz im <strong>Perfekt</strong>.
+      Nutze dabei die drei Fragen rechts als Hilfe.
+      Beispiel: <em>Ich habe am Wochenende mit meiner Freundin Pizza gekocht.</em>
+    </div>
+
+    <div class="meta">
+      <div id="counter">Karte 1 von 37</div>
+          </div>
+
+    <div class="exercise">
+      <div class="card">
+        <div class="label">Verb</div>
+        <div class="verb" id="verb">machen</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Passende Fragen</div>
+        <ul id="objects"></ul>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="prevBtn">Zurück</button>
+      <button id="nextBtn">Weiter</button>
+    </div>
+
+    <div class="solution">
+      <strong>Hinweis für die Lernenden:</strong> Schreibt zu jedem Verb einen ganzen Satz im Perfekt.
+      Nutzt die Fragen als Orientierung, zum Beispiel: <em>Wer? Wann? Mit wem?</em>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        verb: "bringen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wohin?"]
+      },
+      {
+        verb: "arbeiten",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wo?", "Wann?", "Mit wem?"]
+      },
+      {
+        verb: "aufstehen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Wann?", "Um wie viel Uhr?"]
+      },
+      {
+        verb: "verstehen",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Was?", "Warum?"]
+      },
+      {
+        verb: "fahren",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wohin?", "Womit?"]
+      },
+      {
+        verb: "lesen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wann?"]
+      },
+      {
+        verb: "erzählen",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Wem?", "Was?"]
+      },
+      {
+        verb: "ankommen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Wo?", "Wann?"]
+      },
+      {
+        verb: "essen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wo?"]
+      },
+      {
+        verb: "besuchen",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Wen?", "Wann?"]
+      },
+      {
+        verb: "gehen",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wohin?", "Wann?"]
+      },
+      {
+        verb: "spielen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Mit wem?"]
+      },
+      {
+        verb: "schreiben",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "An wen?"]
+      },
+      {
+        verb: "einladen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Wen?", "Wohin?"]
+      },
+      {
+        verb: "kommen",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Woher?", "Wann?"]
+      },
+      {
+        verb: "lernen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wofür?"]
+      },
+      {
+        verb: "trinken",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wo?"]
+      },
+      {
+        verb: "anrufen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Wen?", "Wann?"]
+      },
+      {
+        verb: "reisen",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wohin?", "Mit wem?"]
+      },
+      {
+        verb: "kaufen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wo?"]
+      },
+      {
+        verb: "geben",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Wem?", "Was?"]
+      },
+      {
+        verb: "mitkommen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Mit wem?", "Wohin?"]
+      },
+      {
+        verb: "bleiben",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wo?", "Wie lange?"]
+      },
+      {
+        verb: "wohnen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Wo?", "Mit wem?"]
+      },
+      {
+        verb: "sehen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Wen oder was?", "Wo?"]
+      },
+      {
+        verb: "fernsehen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Wann?", "Mit wem?"]
+      },
+      {
+        verb: "werden",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Was?", "Wann?"]
+      },
+      {
+        verb: "hören",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wann?"]
+      },
+      {
+        verb: "finden",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wo?"]
+      },
+      {
+        verb: "bekommen",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Was?", "Von wem?"]
+      },
+      {
+        verb: "kochen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Für wen?"]
+      },
+      {
+        verb: "helfen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Wem?", "Wobei?"]
+      },
+      {
+        verb: "erklären",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Wem?", "Was?"]
+      },
+      {
+        verb: "laufen",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wohin?", "Wie lange?"]
+      },
+      {
+        verb: "sagen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Wem?", "Was?"]
+      },
+      {
+        verb: "sprechen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Mit wem?", "Worüber?"]
+      },
+      {
+        verb: "leben",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Wo?", "Wie lange?"]
+      },
+      {
+        verb: "nehmen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wohin?"]
+      },
+      {
+        verb: "denken",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "An wen oder was?", "Wann?"]
+      },
+      {
+        verb: "machen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Wann?"]
+      },
+      {
+        verb: "wissen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Was?", "Woher?"]
+      },
+      {
+        verb: "verkaufen",
+        category: "Untrennbare Verben",
+        objects: ["Wer?", "Was?", "An wen?"]
+      },
+      {
+        verb: "fragen",
+        category: "Regelmäßige Verben mit haben",
+        objects: ["Wer?", "Wen?", "Nach was?"]
+      },
+      {
+        verb: "sterben",
+        category: "Verben mit sein",
+        objects: ["Wer?", "Wann?", "Wo?"]
+      },
+      {
+        verb: "passieren",
+        category: "Verben mit sein",
+        objects: ["Was?", "Wann?", "Wo?"]
+      },
+      {
+        verb: "anfangen",
+        category: "Trennbare Verben",
+        objects: ["Wer?", "Womit?", "Wann?"]
+      },
+      {
+        verb: "kennen",
+        category: "Unregelmäßige Verben mit haben",
+        objects: ["Wer?", "Wen oder was?", "Seit wann?"]
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const verbEl = document.getElementById("verb");
+        const objectsEl = document.getElementById("objects");
+    const counterEl = document.getElementById("counter");
+        const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderCard() {
+      const item = data[currentIndex];
+      verbEl.textContent = item.verb;
+      counterEl.textContent = `Karte ${currentIndex + 1} von ${data.length}`;
+
+      objectsEl.innerHTML = "";
+      item.objects.forEach(obj => {
+        const li = document.createElement("li");
+        li.textContent = obj;
+        objectsEl.appendChild(li);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === data.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCard();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < data.length - 1) {
+        currentIndex++;
+        renderCard();
+      }
+    });
+
+    renderCard();
+  </script>
+</body>
+</html>
